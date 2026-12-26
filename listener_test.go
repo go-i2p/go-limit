@@ -62,9 +62,10 @@ func (m *mockConn) Close() error {
 	return nil
 }
 
-func (m *mockConn) Read(b []byte) (int, error)         { return 0, nil }
-func (m *mockConn) Write(b []byte) (int, error)        { return len(b), nil }
-func (m *mockConn) LocalAddr() net.Addr                { return &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 8080} }
+func (m *mockConn) Read(b []byte) (int, error)  { return 0, nil }
+func (m *mockConn) Write(b []byte) (int, error) { return len(b), nil }
+func (m *mockConn) LocalAddr() net.Addr         { return &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 8080} }
+
 func (m *mockConn) RemoteAddr() net.Addr               { return &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 8081} }
 func (m *mockConn) SetDeadline(t time.Time) error      { return nil }
 func (m *mockConn) SetReadDeadline(t time.Time) error  { return nil }
